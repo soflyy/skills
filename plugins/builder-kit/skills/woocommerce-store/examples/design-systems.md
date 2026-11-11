@@ -132,6 +132,7 @@ Send this once, after the tokens, and put `class="store"` on the wrapper of ever
 
 ```jsonc
 // set-global-settings (read get-global-settings first; unit values are { number, unit, style })
+// Run through mcp-adapter-execute-ability: { "ability_name": "breakdance/set-global-settings", "parameters": <this object> }
 { "settings": {
   "colors": { "background": "#ffffff", "text": "#16181d", "headings": "#16181d", "links": "#1f4d3a" },
   "typography": { "heading_font": "Fraunces", "body_font": "Inter" },
@@ -156,4 +157,4 @@ Send this once, after the tokens, and put `class="store"` on the wrapper of ever
 } }
 ```
 
-Responsive values are wrapped per breakpoint (`{ "breakpoint_base": ... }`). Take other key names from the `set-global-settings` schema (unknown keys are rejected) and keep the `woocommerce` block shaped like the WooGlobalStyler sections in the element catalog.
+Responsive values are wrapped per breakpoint (`{ "breakpoint_base": ... }`). Take other key names from the `set-global-settings` schema (`mcp-adapter-get-ability-info` returns it; unknown keys are rejected) and keep the `woocommerce` block shaped like the WooGlobalStyler sections in the element catalog.

@@ -56,6 +56,8 @@ Every call below is the exact shape the MCP tools accept, in the order a store b
 }
 
 // set-global-settings (Breakdance, or Oxygen 6 with a global-settings add-on). Deep-merges; send only what changes.
+// Not in the tool list: run it with mcp-adapter-execute-ability, passing this object as "parameters":
+// { "ability_name": "breakdance/set-global-settings" (oxygen/... in Oxygen 6), "parameters": { "settings": ... } }
 // These still apply in the unstyled mode, including to WooCommerce buttons, so they are worth setting either way.
 {
   "settings": {
