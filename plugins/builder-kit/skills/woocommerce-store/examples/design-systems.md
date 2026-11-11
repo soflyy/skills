@@ -135,18 +135,19 @@ Send this once, after the tokens, and put `class="store"` on the wrapper of ever
 { "settings": {
   "colors": { "background": "#ffffff", "text": "#16181d", "headings": "#16181d", "links": "#1f4d3a" },
   "typography": { "heading_font": "Fraunces", "body_font": "Inter" },
-  "buttons": { "primary": { "background": "#1f4d3a", "text": "#ffffff", "border_radius": { "number": 10, "unit": "px", "style": "10px" } } },
+  // Button text color is typography.color; color / color_hover are outline border colors
+  "buttons": { "primary": { "background": "#1f4d3a", "background_hover": "#173b2c", "typography": { "color": { "breakpoint_base": "#ffffff" }, "color_hover": { "breakpoint_base": "#ffffff" } }, "corners": "custom", "corner_radius": { "breakpoint_base": { "number": 10, "unit": "px", "style": "10px" } } } },
   "woocommerce": {
     "colors": { "brand": "#1f4d3a", "text": "#16181d", "headings": "#16181d", "borders": "#e4e6ea", "text_on_brand": "#ffffff" },
     "typography": { "weights": { "normal": "400", "medium": "500", "heavy": "600" } },
     "buttons_links": { "text_links": { "color": "#1f4d3a" }, "disabled": { "background": "#e4e6ea", "text": "#8a909b" } },
     "other": {
-      "notices": { "border_radius": { "number": 10, "unit": "px", "style": "10px" }, "padding": { "number": 14, "unit": "px", "style": "14px" } },
-      "sale_badge": { "background": "#d98c2b", "text": "#ffffff", "radius": { "number": 999, "unit": "px", "style": "999px" }, "font_weight": "600" },
-      "ratings": { "star_color": "#f5a524", "star_size": { "number": 14, "unit": "px", "style": "14px" } },
-      "product_images": { "border_radius": { "number": 10, "unit": "px", "style": "10px" } },
+      "notices": { "border_radius": { "breakpoint_base": { "number": 10, "unit": "px", "style": "10px" } }, "padding": { "breakpoint_base": { "number": 14, "unit": "px", "style": "14px" } } },
+      "sale_badge": { "background": "#d98c2b", "text": "#ffffff", "radius": { "breakpoint_base": { "number": 999, "unit": "px", "style": "999px" } }, "font_weight": "600" },
+      "ratings": { "star_color": "#f5a524", "star_size": { "breakpoint_base": { "number": 14, "unit": "px", "style": "14px" } } },
+      "product_images": { "border_radius": { "breakpoint_base": { "number": 10, "unit": "px", "style": "10px" } } },
       "wrappers": { "background": "#f6f7f8", "border": "#e4e6ea", "border_radius": { "number": 10, "unit": "px", "style": "10px" } },
-      "tables": { "header": "#f6f7f8", "border": "#e4e6ea", "border_radius": { "number": 10, "unit": "px", "style": "10px" } },
+      "tables": { "header": "#f6f7f8", "border": "#e4e6ea", "border_radius": { "breakpoint_base": { "number": 10, "unit": "px", "style": "10px" } } },
       "payment_box": { "background": "#f6f7f8", "border_color": "#e4e6ea" },
       "quicklook": { "enable": false }
     },
@@ -155,4 +156,4 @@ Send this once, after the tokens, and put `class="store"` on the wrapper of ever
 } }
 ```
 
-The exact key names under `buttons` and `typography` vary by version; take them from `get-global-settings` and keep the `woocommerce` block shaped like the WooGlobalStyler sections in the element catalog.
+Responsive values are wrapped per breakpoint (`{ "breakpoint_base": ... }`). Take other key names from the `set-global-settings` schema (unknown keys are rejected) and keep the `woocommerce` block shaped like the WooGlobalStyler sections in the element catalog.
