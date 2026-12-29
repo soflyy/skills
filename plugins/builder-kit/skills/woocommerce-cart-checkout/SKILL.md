@@ -135,7 +135,7 @@ Checkout rules:
 
 ## Order received (thank you) page
 
-WooCommerce renders it on the checkout page URL with the `order-received` endpoint. **On that URL the Checkout Builder renders WooCommerce's `thankyou.php` instead of its children**: your grid, headings and trust list inside the builder are gone, the frame around the builder stays. So design the confirmation as CSS on WooCommerce's markup, and put anything extra (what happens next, continue shopping, view account) in the frame, shown only on this state with `:has()`:
+WooCommerce renders it on the checkout page URL with the `order-received` endpoint. **On that URL the Checkout Builder renders WooCommerce's `thankyou.php` instead of its children**: your grid, headings and trust list inside the builder are gone, the frame around the builder stays. When someone else opens the link, or a guest reopens it from another browser more than ten minutes after ordering, WooCommerce shows a login or email confirmation form instead, without `.woocommerce-order`. So design the confirmation as CSS on WooCommerce's markup, and put anything extra (what happens next, continue shopping, view account) in the frame, shown only on this state with `:has()`:
 
 ```css
 .checkout-page .chk-next { display: none; }
